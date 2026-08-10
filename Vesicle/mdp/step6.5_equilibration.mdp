@@ -1,0 +1,43 @@
+define = -DPOSRES_CHOL -DPOSRES_DOPC
+integrator               = sd                       ; Stochastic dynamics (SD) integrator for Dry Martini
+tinit                    = 0.0
+dt                       = 0.03                     ; Time step of 30 fs, typical for Martini simulations
+nsteps                   = 7000000                  ; Run for 2 million steps (total time = 60 ns)
+
+; Output control
+nstlog                   = 1000
+nstenergy                = 1000
+nstxout-compressed       = 1000
+compressed-x-precision   = 100
+
+; Neighbor searching settings
+cutoff-scheme            = Verlet
+nstlist                  = 10                       ; Update neighbor list every 10 steps
+rlist                    = 1.4                      ; Neighbor list cutoff at 1.4 nm
+pbc                      = xyz
+verlet-buffer-tolerance  = 0.005
+
+; Electrostatics and van der Waals settings
+epsilon_r                = 15                       ; Relative permittivity for implicit solvent
+coulombtype              = reaction-field
+rcoulomb                 = 1.2                      ; Coulomb interactions cutoff at 1.2 nm
+vdw_type                 = cutoff
+vdw-modifier             = Potential-shift-verlet   ; Smoothly shift van der Waals potential to zero
+rvdw                     = 1.2                      ; Van der Waals cutoff at 1.2 nm
+
+; No pressure coupling (NVT ensemble)
+Pcoupl                   = no                       ; No pressure coupling for implicit solvent
+
+; Minimal T-coupling to satisfy GROMACS requirements
+tcoupl                   = v-rescale
+tc-grps                  = System
+tau_t                    = 1.0                      ; Minimal coupling constant
+ref_t                    = 310                      ; Target temperature for the dummy group
+
+; Generate initial velocities if needed (only for equilibration)
+gen_vel                  = yes
+gen_temp                 = 310
+gen_seed                 = 0395104856
+
+refcoord_scaling         = all
+

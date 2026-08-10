@@ -1,0 +1,74 @@
+; ===========================
+; step6.4_colvar.mdp  — SD quench (round vesicle, damp spin) + Colvars radius wall
+; GROMACS 2024.3 compatible
+; ===========================
+
+; --- Dynamics (Langevin / SD) ---
+integrator                  = sd
+dt                          = 0.010        ; 10 fs
+nsteps                      = 4000000      ; 20 ns (adjust)
+ld-seed                     = -1
+
+; --- Temperature control for SD ---
+; SD uses ref-t and bd-fric; tcoupl must be 'no'.
+tcoupl                      = no
+tc-grps                     = System       ; keep arrays consistent for 2024.3
+tau-t                       = 1.0          ; ignored by SD but satisfies parser
+ref-t                       = 310
+bd-fric                     = 30           ; gentle damping to kill residual spin
+
+; --- Pressure (stay NVT) ---
+pcoupl                      = no
+
+; --- Periodic boundaries ---
+pbc                         = xyz
+
+; --- Nonbonded / Neighbor list (conservative for rescue) ---
+cutoff-scheme               = Verlet
+nstlist                     = 20
+verlet-buffer-tolerance     = 0.001        ; safer buffer for stability
+
+; Electrostatics (Dry MARTINI standard)
+coulombtype                 = Reaction-field
+epsilon_r                   = 15
+epsilon_rf                  = 0
+rcoulomb                    = 1.1          ; TEMP: slightly tighter; restore 1.2 later
+
+; van der Waals
+vdwtype                     = Cut-off
+vdw-modifier                = Potential-shift-verlet
+rvdw                        = 1.1          ; TEMP: slightly tighter; restore 1.2 later
+
+; --- Constraints / LINCS ---
+constraints                 = none
+lincs-iter                  = 2
+lincs-order                 = 8
+lincs-warnangle             = 60
+
+; --- COM handling ---
+; For SD, do NOT remove COM/rotation — SD already damps motion.
+comm-mode                   = None
+nstcomm                     = 0
+comm-grps                   =
+
+; --- I/O & Output ---
+nstxout                     = 0
+nstvout                     = 0
+nstfout                     = 0
+nstxout-compressed          = 2000         ; coords every 2 ps
+compressed-x-precision      = 100
+nstenergy                   = 1000
+nstlog                      = 1000
+nstcalcenergy               = 25           ; aligns with Colvars/global comm cadence
+
+; --- Velocities / Continuation ---
+gen_vel                     = no
+continuation                = yes
+
+; ===========================
+; Colvars — active during rounding (bias in colvars_vesicle.in)
+; ===========================
+colvars-active              = yes
+colvars-configfile          = colvars_vesicle.in
+colvars-seed                = -1
+

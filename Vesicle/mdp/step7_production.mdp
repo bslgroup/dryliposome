@@ -1,0 +1,48 @@
+; ====== Production 9 (Conservative, keep vesicle near-spherical) ======
+
+; Run control
+integrator               = sd
+tinit                    = 0.0
+dt                       = 0.004
+nsteps                   = 10000000
+
+; Center-of-mass motion removal (less aggressive than nstcomm=1)
+nstcomm                  = 100
+comm-mode                = Linear
+comm-grps                = System
+
+; Output control (reduced overhead)
+nstxout                  = 0
+nstvout                  = 0
+nstfout                  = 0
+nstlog                   = 20000
+nstenergy                = 20000
+nstxout-compressed       = 20000
+compressed-x-precision   = 100
+
+; Neighbor searching / cutoffs
+cutoff-scheme            = Verlet
+nstlist                  = 20
+verlet-buffer-tolerance  = 0.005
+
+; Electrostatics / vdW
+epsilon_r                = 15
+coulombtype              = reaction-field
+rcoulomb                 = 1.1
+
+vdw_type                 = cutoff
+vdw-modifier             = Potential-shift-verlet
+rvdw                     = 1.1
+
+; Temperature coupling (explicit)
+tcoupl                   = v-rescale
+tc-grps                  = System
+tau-t                    = 4.0
+ref-t                    = 310
+
+; Pressure coupling (OFF: NVT to preserve vesicle shape)
+pcoupl                   = no
+
+; Velocities
+gen_vel                  = no
+

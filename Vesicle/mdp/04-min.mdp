@@ -1,0 +1,40 @@
+; Energy minimization settings
+integrator               = steep                   ; Steepest descent algorithm
+;emtol                    = 1.0                    ; kJ/mol/nm
+;emstep                   = 0.01                    ; nm (gentle moves)
+nsteps                   = 25000                   ; Increase steps for better minimization
+
+; Output control
+nstlog                   = 100
+nstenergy                = 100
+nstxout-compressed       = 1000
+compressed-x-precision   = 100
+
+; Neighbor searching and cutoff settings
+cutoff-scheme            = Verlet                  ; Use Verlet scheme for non-bonded interactions
+nstlist                  = 40                      ; 40, Frequency to update neighbor list
+rlist                    = 1.4                     ; Cutoff for neighbor list
+
+; Electrostatics
+epsilon_r                = 15                    ; 15, Relative dielectric constant for implicit solvent
+coulombtype              = reaction-field          ; Reaction field for electrostatics
+rcoulomb                 = 1.2                     ; Typical cutoff for Martini
+
+; Van der Waals interactions
+vdw-type                 = cutoff                  ; Van der Waals interaction type
+;vdw-modifier             = Potential-switch        ; smooth switching instead of abrupt shift
+;rvdw-switch              = 0.9                     ; start softening at 0.9 nm
+;rvdw                     = 1.2                     ; normal cutoff for Martini
+vdw-modifier             = Potential-shift-verlet  ; Shift potential for Verlet scheme
+rvdw                     = 1.2                     ; Van der Waals cutoff for Martini
+
+; No temperature or pressure coupling for minimization
+tcoupl                   = no                      ; No temperature coupling for minimization
+pcoupl                   = no                      ; No pressure coupling for minimization
+
+; Periodic boundary conditions
+pbc                      = xyz                     ; Periodic boundary conditions in all directions
+
+; Reference coordinate scaling
+refcoord_scaling         = all                     ; Scale reference coordinates
+

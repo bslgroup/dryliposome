@@ -1,0 +1,42 @@
+integrator               = md
+tinit                    = 0
+dt                       = 0.006        ; 4 fs, conservative for CG to start
+nsteps                   = 3000000       ; 2 ns (adjust as you like)
+
+; I/O
+nstxout-compressed       = 1000
+nstenergy                = 1000
+nstlog                   = 1000
+compressed-x-precision   = 100
+
+; Nonbonded (Dry MARTINI)
+cutoff-scheme            = Verlet
+nstlist                  = 20
+pbc                      = xyz
+verlet-buffer-tolerance  = 0.005
+coulombtype              = reaction-field
+epsilon_r                = 15
+epsilon_rf               = 0
+rcoulomb                 = 1.1
+vdw-type                 = cutoff
+vdw-modifier             = Potential-shift-verlet
+rvdw                     = 1.1
+
+; Thermostat (whole system)
+tcoupl                   = v-rescale
+tc-grps                  = System
+tau-t                    = 1.0
+ref-t                    = 310
+
+; No barostat yet
+pcoupl                   = no
+
+; Velocities
+gen_vel                  = yes
+gen_temp                 = 310
+gen_seed                 = -1
+
+; --- Colvars (GROMACS 2024) ---
+colvars-active     = yes
+colvars-configfile = colvars_vesicle.in
+colvars-seed       = -1

@@ -1,0 +1,120 @@
+# ==========================================
+
+# COLVARS FOR 52 nm DRY MARTINI VESICLE
+
+# Based on Presentation
+
+# ==========================================
+
+units gromacs
+
+indexFile index_colvars.ndx
+
+colvarsTrajFrequency    10000
+colvarsRestartFrequency 100000
+
+# ==================================================
+
+# OUTER LEAFLET HEADGROUPS
+
+# ==================================================
+
+colvar {
+
+```
+name Rg_outer
+
+width 0.2
+
+lowerBoundary 0.0
+upperBoundary 100.0
+
+gyration {
+    atoms {
+        indexGroup OUTER_HEADS
+    }
+}
+```
+
+}
+
+# ==================================================
+
+# INNER LEAFLET HEADGROUPS
+
+# ==================================================
+
+colvar {
+
+```
+name Rg_inner
+
+width 0.2
+
+lowerBoundary 0.0
+upperBoundary 100.0
+
+gyration {
+    atoms {
+        indexGroup INNER_HEADS
+    }
+}
+```
+
+}
+
+# ==================================================
+
+# OUTER LEAFLET RESTRAINT
+
+# Target radius ≈ 26 nm
+
+# ==================================================
+
+harmonicWalls {
+
+```
+name keep_outer_radius
+
+colvars Rg_outer
+
+lowerWalls 25.5
+upperWalls 26.5
+
+forceConstant 1.0
+
+targetForceConstant 5.0
+
+targetNumSteps 100000
+```
+
+}
+
+# ==================================================
+
+# INNER LEAFLET RESTRAINT
+
+# Target radius ≈ 24 nm
+
+# ==================================================
+
+harmonicWalls {
+
+```
+name keep_inner_radius
+
+colvars Rg_inner
+
+lowerWalls 23.5
+upperWalls 24.5
+
+forceConstant 1.0
+
+targetForceConstant 5.0
+
+targetNumSteps 100000
+```
+
+}
+
+
